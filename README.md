@@ -1,10 +1,10 @@
 # DSA-Programs
 
-## Two Sum
+## Add Two Numbers
 
-The [`two_sum.py`](./two_sum.py) program finds the indices of two numbers in a
-list whose sum equals the target. It returns the indices in a list, or `None`
-if no matching pair is found.
+The [`two_sum.py`](./two_sum.py) program adds two non-negative numbers
+represented by linked lists. Each node stores one digit, with the digits in
+reverse order. For example, `[2, 4, 3]` represents `342`.
 
 Run it with Python:
 
@@ -15,22 +15,23 @@ python two_sum.py
 Output:
 
 ```text
-[0, 1]
+[7, 0, 8]
 ```
 
-For the example input `[2, 7, 11, 15]` with target `9`, the values `2` and `7`
-add up to `9`. Their indices are `0` and `1`.
+The example adds `[2, 4, 3]` (342) and `[5, 6, 4]` (465). The result is 807,
+represented in reverse order as `[7, 0, 8]`.
 
 ### How the code works
 
-1. `seen` is a dictionary that stores each number encountered so far and its
-   index.
-2. The loop uses `enumerate(nums)` to get each number and its index.
-3. For each number, it calculates `complement = target - num`—the value needed
-   to reach the target.
-4. If that complement is already in `seen`, the program returns its saved
-   index and the current index.
-5. Otherwise, it stores the current number and index in `seen` and continues.
+1. `ListNode` represents one digit in a linked list.
+2. `build_linked_list` creates a list of digit nodes from a Python list.
+3. `addTwoNumbers` reads the corresponding digits from both input lists,
+   starting with the least significant digit.
+4. It adds the digits and the carry. `total % 10` gives the result digit and
+   `total // 10` gives the carry for the next position.
+5. The loop continues while either input has digits or a carry remains.
+6. `linked_list_to_list` converts the result back to a Python list so it can be
+   printed.
 
-The dictionary lookup makes the algorithm run in **O(n)** time, using **O(n)**
-additional space, where `n` is the number of items in the list.
+The addition takes **O(max(m, n))** time, where `m` and `n` are the lengths of
+the input lists. The result uses **O(max(m, n))** additional space.
