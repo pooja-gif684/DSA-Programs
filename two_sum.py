@@ -1,56 +1,29 @@
-class ListNode:
-    def __init__(self, val=0, next=None):
-        self.val = val
-        self.next = next
-
-
 class Solution:
-    def addTwoNumbers(self, l1, l2):
-        dummy = ListNode(0)
-        current = dummy
-        carry = 0
+    def letterCombinations(self, digits):
+        if not digits:
+            return []
 
-        while l1 or l2 or carry:
-            val1 = l1.val if l1 else 0
-            val2 = l2.val if l2 else 0
+        letters = {
+            "2": "abc", "3": "def", "4": "ghi",
+            "5": "jkl", "6": "mno", "7": "pqrs",
+            "8": "tuv", "9": "wxyz"
+        }
 
-            total = val1 + val2 + carry
-            carry = total // 10
-            current.next = ListNode(total % 10)
-            current = current.next
+        result = []
 
-            if l1:
-                l1 = l1.next
-            if l2:
-                l2 = l2.next
+        def backtrack(index, combination):
+            if index == len(digits):
+                result.append(combination)
+                return
 
-        return dummy.next
+            for letter in letters[digits[index]]:
+                backtrack(index + 1, combination + letter)
 
-
-def build_linked_list(values):
-    dummy = ListNode()
-    current = dummy
-
-    for value in values:
-        current.next = ListNode(value)
-        current = current.next
-
-    return dummy.next
-
-
-def linked_list_to_list(node):
-    values = []
-
-    while node:
-        values.append(node.val)
-        node = node.next
-
-    return values
+        backtrack(0, "")
+        return result
 
 
 if __name__ == "__main__":
-    number1 = build_linked_list([2, 4, 3])
-    number2 = build_linked_list([5, 6, 4])
-
-    result = Solution().addTwoNumbers(number1, number2)
-    print(linked_list_to_list(result))
+    digits = "23"
+    result = Solution().letterCombinations(digits)
+    print(result)

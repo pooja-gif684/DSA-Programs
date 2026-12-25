@@ -1,10 +1,10 @@
 # DSA-Programs
 
-## Add Two Numbers
+## Letter Combinations of a Phone Number
 
-The [`two_sum.py`](./two_sum.py) program adds two non-negative numbers
-represented by linked lists. Each node stores one digit, with the digits in
-reverse order. For example, `[2, 4, 3]` represents `342`.
+The [`two_sum.py`](./two_sum.py) program generates every possible letter
+combination for the digits on a phone keypad. The filename is retained as
+requested; the algorithm itself solves Letter Combinations of a Phone Number.
 
 Run it with Python:
 
@@ -15,26 +15,28 @@ python two_sum.py
 Output:
 
 ```text
-[7, 0, 8]
+['ad', 'ae', 'af', 'bd', 'be', 'bf', 'cd', 'ce', 'cf']
 ```
 
-The example adds `[2, 4, 3]` (342) and `[5, 6, 4]` (465). The result is 807,
-represented in reverse order as `[7, 0, 8]`.
+The example uses `"23"`: digit `2` maps to `"abc"` and digit `3` maps to
+`"def"`, so the output contains all nine combinations of one letter from each
+group.
 
 ### How the code works
 
-1. `ListNode` represents one digit in a linked list.
-2. `build_linked_list` creates a list of digit nodes from a Python list.
-3. `addTwoNumbers` reads the corresponding digits from both input lists,
-   starting with the least significant digit.
-4. It adds the digits and the carry. `total % 10` gives the result digit and
-   `total // 10` gives the carry for the next position.
-5. The loop continues while either input has digits or a carry remains.
-6. `linked_list_to_list` converts the result back to a Python list so it can be
-   printed.
+1. If `digits` is empty, `letterCombinations` returns an empty list.
+2. The `letters` dictionary maps each keypad digit from `2` through `9` to its
+   corresponding letters.
+3. The nested `backtrack` function builds a combination one position at a time.
+   At each position, it tries each letter mapped to the current digit.
+4. When every digit has a letter, the completed combination is appended to
+   `result`.
+5. The initial call, `backtrack(0, "")`, starts at the first digit with an
+   empty combination; the method returns all combinations it builds.
 
-The addition takes **O(max(m, n))** time, where `m` and `n` are the lengths of
-the input lists. The result uses **O(max(m, n))** additional space.
+For `n` digits, the search has at most **O(4ⁿ)** combinations because a keypad
+digit maps to at most four letters. The result list stores all generated
+combinations.
 
 ## 3Sum Closest
 
